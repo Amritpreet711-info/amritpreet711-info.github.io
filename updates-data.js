@@ -13,6 +13,31 @@
 */
 window.UPDATES = [
   {
+    date: "2026-11-20",
+    category: "GST",
+    title: "Metro Rail added as a mode of transport in the e-way bill system",
+    summary: "GSTN Advisory No. 689 states that Metro Rail, included under Rule 138(2A) of the CGST Rules by Notification No. 05/2026-Central Tax (effective 1 November 2026), is now available as a mode of transport in the e-way bill system.",
+    points: [
+      "Available for e-way bill generation, Part-B update, vehicle update and consolidated e-way bill generation and re-generation",
+      "Enabled for web users in production; API users have it in the sandbox, with production to be communicated separately",
+      "Transport document number is mandatory when Metro Rail is selected"
+    ],
+    source: "https://www.gst.gov.in/newsandupdates/read/689"
+  },
+  {
+    date: "2026-11-17",
+    category: "GST",
+    title: "E-invoicing for reverse charge self-invoices: production from 15 December 2026, mandatory from 1 January 2027",
+    summary: "A GSTN advisory, following Notification Nos. 04/2026 and 05/2026-Central Tax dated 26 October 2026, explains the rollout of e-invoicing for self-invoices issued by recipients under reverse charge.",
+    points: [
+      "Covers supplies received from unregistered persons (RCMDOM) and import of services (RCMIMP)",
+      "Mandatory from 1 January 2027",
+      "Sandbox is live on all six IRPs; production functionality proposed from 15 December 2026",
+      "From 15 to 31 December 2026, eligible taxpayers may voluntarily generate IRNs for documents dated 15 December 2026 or later"
+    ],
+    source: "https://www.gst.gov.in/newsandupdates/read/688"
+  },
+  {
     date: "2026-11-04",
     category: "GST",
     title: "E-way bill numbers to become 14 digits from 1 January 2027",
@@ -246,14 +271,6 @@ window.UPDATES = [
       "Passed by Parliament on 12 August 2025; assent on 21 August 2025",
       "Section numbers and forms have changed, so references in notices and documents should be checked against the new Act"
     ],
-    source: "https://www.incometaxindia.gov.in/documents/d/guest/press-release-income-tax-act-2025-comes-into-force-from-01-april-2026-pdf"
-  },
-  {
-    date: "2026-03-20",
-    category: "Income Tax",
-    title: "Income-tax Rules, 2026 notified with redesigned forms",
-    summary: "CBDT notified the Income-tax Rules, 2026 to operationalise the new Act, along with simplified and standardised forms.",
-    points: [],
     source: "https://www.incometaxindia.gov.in/documents/d/guest/press-release-income-tax-act-2025-comes-into-force-from-01-april-2026-pdf"
   }
 ];
