@@ -13,6 +13,31 @@
 */
 window.UPDATES = [
   {
+    date: "2026-11-26",
+    category: "GST",
+    title: "Revised refund application FORM GST RFD-01 from 1 December 2026",
+    summary: "GSTN Advisory No. 691 explains the enhancements to FORM GST RFD-01, made under Notification No. 05/2026-Central Tax dated 26 October 2026, effective 1 December 2026.",
+    points: [
+      "HSN/SAC and tax-rate columns added to statements; declarations and undertakings revised",
+      "New refund category for supplies to merchant exporters",
+      "New refund category for upward revision in export prices (additional IGST)",
+      "Applications already filed with an ARN are not affected; applications in Draft, Saved or Submitted status on 1 December 2026 must be filed afresh"
+    ],
+    source: "https://www.gst.gov.in/newsandupdates/read/691"
+  },
+  {
+    date: "2026-11-25",
+    category: "GST",
+    title: "Voluntary cancellation of GST registration: automatic cancellation in REG-38 from 1 December 2026",
+    summary: "Notification No. 08/2026-Central Tax substitutes sub-rules (5) and (6) of Rule 20 of the CGST Rules, effective 1 December 2026.",
+    points: [
+      "Where the required returns are filed and dues are paid, the common portal cancels the registration electronically in FORM GST REG-38 from the date sought",
+      "Where returns or CMP-08 are pending, or dues are unpaid, the application is examined by the proper officer",
+      "The condition of B2B output tax of ₹2,50,000 or less in any month, inserted from 1 November 2026, no longer applies"
+    ],
+    source: "https://taxinformation.cbic.gov.in/view-pdf/1010838/ENG/Notifications"
+  },
+  {
     date: "2026-11-20",
     category: "GST",
     title: "Metro Rail added as a mode of transport in the e-way bill system",
@@ -237,18 +262,6 @@ window.UPDATES = [
     source: "https://services.gst.gov.in/services/advisoryandreleases/read/678"
   },
   {
-    date: "2026-09-28",
-    category: "Income Tax",
-    title: "Due dates extended for tax audit reports and ITRs of audit cases (AY 2026-27)",
-    summary: "CBDT has extended the due dates for taxpayers whose accounts are required to be audited.",
-    points: [
-      "Tax audit report: extended from 30 September 2026 to 21 October 2026",
-      "Income-tax return (audit cases): extended from 31 October 2026 to 21 November 2026",
-      "Given effect by CBDT Circular No. 07/2026 dated 28 September 2026"
-    ],
-    source: "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-09/Circular-7-2026.pdf"
-  },
-  {
     date: "2026-10-12",
     category: "GST",
     title: "57th GST Council meeting: key recommendations",
@@ -261,16 +274,5 @@ window.UPDATES = [
       "Prosecution threshold proposed to rise from ₹1 crore to ₹5 crore"
     ],
     source: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2320934"
-  },
-  {
-    date: "2026-04-01",
-    category: "Income Tax",
-    title: "Income-tax Act, 2025 in force from 1 April 2026",
-    summary: "The new Income-tax Act, 2025 has replaced the Income-tax Act, 1961. It simplifies the language and structure of the law while keeping tax policy unchanged.",
-    points: [
-      "Passed by Parliament on 12 August 2025; assent on 21 August 2025",
-      "Section numbers and forms have changed, so references in notices and documents should be checked against the new Act"
-    ],
-    source: "https://www.incometaxindia.gov.in/documents/d/guest/press-release-income-tax-act-2025-comes-into-force-from-01-april-2026-pdf"
   }
 ];
