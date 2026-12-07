@@ -13,6 +13,31 @@
 */
 window.UPDATES = [
   {
+    date: "2026-12-04",
+    category: "Income Tax",
+    title: "Rule 75 substituted: revised Form 41 and new Form 41A for treaty residence",
+    summary: "CBDT Notification No. 161/2026 [G.S.R. 1032(E)] dated 4 December 2026 substitutes Rule 75 of the Income-tax Rules, 2026, on documents for claiming tax treaty benefits.",
+    points: [
+      "Income from transfer of investments made before 1 April 2017: new Form 41A along with the tax residency certificate",
+      "Where the Form 41A documents are furnished, the Assessing Officer shall accept residence in the other country for that tax year",
+      "Investments made on or after 1 April 2017 and other income: revised Form 41 along with the tax residency certificate",
+      "Further examination in Form 41 cases requires written reasons and approval of the Commissioner or Principal Commissioner"
+    ],
+    source: "https://taxguru.in/income-tax/cbdt-notification-161-2026-strengthens-india-mauritius-dtaa-grandfathering-protection.html"
+  },
+  {
+    date: "2026-12-04",
+    category: "Income Tax",
+    title: "Rule 75 verification applied to pending assessments up to AY 2026-27",
+    summary: "Notification No. 162/2026 [S.O. 6584(E)], the Income-tax (Removal of Difficulties) Second Order, 2026, applies to pending assessments under the Income-tax Act, 1961 for AY 2026-27 and earlier where section 90 benefit is claimed on a certificate of residence.",
+    points: [
+      "Residence is to be verified under Rule 75 of the Income-tax Rules, 2026, with necessary adaptations",
+      "Form 10F of the Income-tax Rules, 1962 applies in place of Form 41A",
+      "The Assessing Officer must allow a reasonable period to furnish missing documents, subject to the time left for completing the assessment"
+    ],
+    source: "https://taxguru.in/income-tax/cbdt-extends-dtaa-residence-verification-rules-ay-2026-27-earlier-years.html"
+  },
+  {
     date: "2026-11-26",
     category: "GST",
     title: "Revised refund application FORM GST RFD-01 from 1 December 2026",
@@ -247,32 +272,5 @@ window.UPDATES = [
       "Draft revised GSTR-1, GSTR-1A and IFF to be placed on myGov.in from 1 November 2026 for public comments until 30 November 2026; revised forms to apply from 1 April 2027"
     ],
     source: "https://kashmirobserver.net/2026/10/22/gst-reforms-to-roll-out-in-phases-from-nov-1-cbic/"
-  },
-  {
-    date: "2026-10-16",
-    category: "GST",
-    title: "GSTN introduces e-invoicing for self-invoices under reverse charge",
-    summary: "GSTN Advisory No. 678 introduces e-invoicing for recipient-generated self-invoices under reverse charge, for taxpayers with aggregate annual turnover of ₹5 crore and above.",
-    points: [
-      "RCMDOM: domestic supplies from unregistered persons",
-      "RCMIMP: import of services",
-      "Currently available only in the sandbox (testing) environment of the e-invoice portals",
-      "Date of live rollout and start of reporting to be announced separately"
-    ],
-    source: "https://services.gst.gov.in/services/advisoryandreleases/read/678"
-  },
-  {
-    date: "2026-10-12",
-    category: "GST",
-    title: "57th GST Council meeting: key recommendations",
-    summary: "The Council made no rate changes and recommended several procedural relaxations. Most changes are expected to apply from 1 April 2027, subject to notification.",
-    points: [
-      "GST rate decisions to be taken once a year, effective from the next financial year",
-      "Refund applications to be acknowledged within 10 days instead of 15",
-      "Refund of inverted duty structure to cover input services from 1 November 2026",
-      "No notices for tax amounts below ₹10,000; pending notices below this to be withdrawn",
-      "Prosecution threshold proposed to rise from ₹1 crore to ₹5 crore"
-    ],
-    source: "https://www.pib.gov.in/PressReleasePage.aspx?PRID=2320934"
   }
 ];
