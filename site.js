@@ -16,6 +16,7 @@
     ["services.html", "Services"],
     ["about.html", "About"],
     ["updates.html", "Updates"],
+    ["guides.html", "Guides"],
     ["resources.html", "Resources"],
     ["contact.html", "Contact"]
   ];
@@ -25,6 +26,10 @@
   if (header) {
     header.className = "site-header";
     header.innerHTML =
+      '<div class="topbar"><div class="wrap">' +
+        '<span><a href="tel:' + FIRM.tel1 + '">' + FIRM.phone1 + '</a><a href="tel:' + FIRM.tel2 + '">' + FIRM.phone2 + '</a><a href="mailto:' + FIRM.email + '">' + FIRM.email + '</a></span>' +
+        '<span>Ludhiana, Punjab</span>' +
+      '</div></div>' +
       '<div class="wrap nav">' +
         '<a class="brand" href="index.html"><img class="logo" src="logo.png?v=2" alt="Amritpreet &amp; Associates logo" width="68" height="68">' +
         '<span class="txt"><b>Amritpreet &amp; Associates</b><span>Chartered Accountants</span></span></a>' +
@@ -186,21 +191,33 @@
   var dl = document.getElementById("due-list");
   if (dl) {
     var D = window.DEADLINES || { monthly: [], special: [] };
-    var RULES = D.monthly;
+    var RULES = D.monthly || [];
     var today = new Date(); today.setHours(0, 0, 0, 0);
     var out = [];
     for (var m = 0; m < 3; m++) {
       RULES.forEach(function (r) {
         var y = today.getFullYear(), mo = today.getMonth() + m;
         var probe = new Date(y, mo, 1);
+        if (r.months && r.months.indexOf(probe.getMonth() + 1) < 0) return;
         var d = (r.aprilDay && probe.getMonth() === 3) ? r.aprilDay : r.day;
         var dt = new Date(probe.getFullYear(), probe.getMonth(), d);
         if (dt >= today) out.push({ dt: dt, label: r.label });
       });
     }
+    var specials = [];
     (D.special || []).forEach(function (x) {
       var dt = new Date(x.date + "T00:00:00");
-      if (dt >= today) out.push({ dt: dt, label: x.label, special: true });
+      if (dt >= today) { out.push({ dt: dt, label: x.label, special: true }); specials.push(x); }
+    });
+    var horizon = new Date(today); horizon.setMonth(horizon.getMonth() + 3);
+    (D.yearly || []).forEach(function (r) {
+      [today.getFullYear(), today.getFullYear() + 1].forEach(function (y) {
+        var dt = new Date(y, r.month - 1, r.day);
+        if (dt < today || dt > horizon) return;
+        var key = r.label.toLowerCase().slice(0, 8);
+        var dup = specials.some(function (x) { return x.date === dt.getFullYear() + "-" + ("0" + (dt.getMonth() + 1)).slice(-2) + "-" + ("0" + dt.getDate()).slice(-2) && x.label.toLowerCase().slice(0, 8) === key; });
+        if (!dup) out.push({ dt: dt, label: r.label });
+      });
     });
     out.sort(function (a, b) { return a.dt - b.dt; });
     dl.innerHTML = out.slice(0, 5).map(function (x) {
@@ -263,4 +280,20 @@
   var bk = (window.BOOKING && /^https:\/\//.test(window.BOOKING.url || "")) ? window.BOOKING.url : "contact.html#enquiry";
   bar.innerHTML = '<a href="tel:' + F.tel1 + '">Call</a><a href="https://wa.me/' + F.whatsapp + '" target="_blank" rel="noopener">WhatsApp</a><a class="hl" href="' + bk + '" target="_blank" rel="noopener">Book</a>';
   document.body.appendChild(bar);
+})();
+
+/* guides: share links */
+(function () {
+  var base = "https://amritpreetandassociates.com/guides.html#";
+  document.querySelectorAll("[data-share-wa]").forEach(function (a) {
+    var id = a.getAttribute("data-share-wa"), t = document.querySelector("#" + id + " h2").textContent;
+    a.href = "https://wa.me/?text=" + encodeURIComponent(t + "\n" + base + id);
+  });
+  document.querySelectorAll("[data-share-li]").forEach(function (a) {
+    a.href = "https://www.linkedin.com/sharing/share-offsite/?url=" + encodeURIComponent(base + a.getAttribute("data-share-li"));
+  });
+  if (location.hash && document.querySelector(".guides")) {
+    var g = document.getElementById(location.hash.slice(1));
+    if (g) setTimeout(function () { g.scrollIntoView({ block: "start" }); g.classList.add("flash"); }, 300);
+  }
 })();
