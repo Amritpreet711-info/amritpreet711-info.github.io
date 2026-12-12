@@ -5,7 +5,9 @@
     phone1: "+91 87270 50066", tel1: "+918727050066",
     phone2: "+91 87270 90066", tel2: "+918727090066",
     whatsapp: "918727050066",
-    email: "info.amritpreetandassociates@gmail.com"
+    email: "info.amritpreetandassociates@gmail.com",
+    /* Social profiles: paste full links; empty ones are hidden. */
+    social: { linkedin: "", instagram: "", youtube: "" }
   };
   window.FIRM = FIRM;
 
@@ -14,6 +16,7 @@
     ["services.html", "Services"],
     ["about.html", "About"],
     ["updates.html", "Updates"],
+    ["resources.html", "Resources"],
     ["contact.html", "Contact"]
   ];
   var here = location.pathname.split("/").pop() || "index.html";
@@ -38,6 +41,17 @@
     };
   }
 
+
+  var SOC_ICONS = {
+    linkedin: ['LinkedIn','<path d="M6.5 9.5v8M6.5 6.5v.01M10.5 17.5v-4.5a2.5 2.5 0 0 1 5 0v4.5M10.5 9.5v8"/><rect x="3" y="3" width="18" height="18" rx="3"/>'],
+    instagram: ['Instagram','<rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><path d="M17 7v.01"/>'],
+    youtube: ['YouTube','<rect x="2.5" y="5.5" width="19" height="13" rx="4"/><path d="M10 9.5v5l4.5-2.5z"/>']
+  };
+  function socialHtml() {
+    var so = FIRM.social || {}, out = "";
+    for (var k in SOC_ICONS) if (so[k]) out += '<a href="' + so[k] + '" target="_blank" rel="noopener" aria-label="' + SOC_ICONS[k][0] + '"><svg viewBox="0 0 24 24">' + SOC_ICONS[k][1] + '</svg></a>';
+    return out ? '<div class="social">' + out + '</div>' : "";
+  }
   var footer = document.getElementById("site-footer");
   if (footer) {
     footer.className = "site-footer";
@@ -50,13 +64,14 @@
           "<p class=\"faddr\"><b>Second Office</b><a href=\"https://maps.app.goo.gl/yPmrNe5ddGHJmnCw6\" target=\"_blank\" rel=\"noopener\">8687/2A, Street No. 19, Kot Mangal Singh,<br>Ludhiana, Punjab 141003</a></p></div>" +
           "<div><h4>Pages</h4><ul>" +
             TABS.map(function (t) { return '<li><a href="' + t[0] + '">' + t[1] + "</a></li>"; }).join("") +
+            '<li><a href="careers.html">Careers</a></li>' +
           "</ul></div>" +
           "<div><h4>Contact</h4><ul>" +
             '<li><a href="tel:' + FIRM.tel1 + '">' + FIRM.phone1 + "</a></li>" +
             '<li><a href="tel:' + FIRM.tel2 + '">' + FIRM.phone2 + "</a></li>" +
             '<li><a href="mailto:' + FIRM.email + '">Email</a></li>' +
             '<li><a href="https://wa.me/' + FIRM.whatsapp + '" target="_blank" rel="noopener">WhatsApp</a></li>' +
-          "</ul></div>" +
+          "</ul>" + socialHtml() + "</div>" +
         "</div>" +
         '<div class="fbottom">' +
           "<p>© " + new Date().getFullYear() + " Amritpreet &amp; Associates, Chartered Accountants. All rights reserved.</p>" +
@@ -78,9 +93,24 @@
       ? "<ul>" + u.points.map(function (p) { return "<li>" + esc(p) + "</li>"; }).join("") + "</ul>" : "";
     var src = (!short && u.source)
       ? '<a class="src" href="' + esc(u.source) + '" target="_blank" rel="noopener">Read source →</a>' : "";
-    var more = short ? '<a class="src" href="updates.html">Read more →</a>' : "";
-    return '<article class="update"><div class="meta"><span class="tag">' + esc(u.category) + "</span><time>" + fmt(u.date) + "</time></div>" +
-      "<h3>" + esc(u.title) + "</h3><p>" + esc(u.summary) + "</p>" + pts + src + more + "</article>";
+    var id = slug(u);
+    var more = short ? '<a class="src" href="updates.html#' + id + '">Read more →</a>' : "";
+    var share = short ? "" : shareRow(u, id);
+    return '<article class="update" id="' + id + '"><div class="meta"><span class="tag">' + esc(u.category) + "</span><time>" + fmt(u.date) + "</time></div>" +
+      "<h3>" + esc(u.title) + "</h3><p>" + esc(u.summary) + "</p>" + pts + src + more + share + "</article>";
+  }
+  function slug(u) {
+    return (u.date + "-" + u.title).toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 80);
+  }
+  var SITE = "https://amritpreetandassociates.com/";
+  function shareRow(u, id) {
+    var url = SITE + "updates.html#" + id, t = u.title + " | Amritpreet & Associates";
+    var e = encodeURIComponent;
+    return '<div class="share"><span>Share</span>' +
+      '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + e(u.title + "\n" + url) + '">WhatsApp</a>' +
+      '<a target="_blank" rel="noopener" href="https://www.linkedin.com/sharing/share-offsite/?url=' + e(url) + '">LinkedIn</a>' +
+      '<a target="_blank" rel="noopener" href="https://x.com/intent/post?text=' + e(t) + '&url=' + e(url) + '">X</a>' +
+      '<button type="button" data-copy="' + esc(url) + '">Copy link</button></div>';
   }
   var list = (window.UPDATES || []).slice().sort(function (a, b) { return a.date < b.date ? 1 : -1; });
 
@@ -100,7 +130,18 @@
     filters.innerHTML = cats.map(function (c) { return "<button type=\"button\">" + esc(c) + "</button>"; }).join("");
     filters.querySelectorAll("button").forEach(function (b) { b.onclick = function () { current = b.textContent; render(); }; });
     render();
+    if (location.hash) { var tgt = document.getElementById(location.hash.slice(1)); if (tgt) setTimeout(function () { tgt.scrollIntoView({ block: "start" }); tgt.classList.add("flash"); }, 300); }
   }
+  document.addEventListener("click", function (e) {
+    var b = e.target.closest && e.target.closest("[data-copy]");
+    if (!b) return;
+    var done = function () { b.textContent = "Copied ✓"; setTimeout(function () { b.textContent = "Copy link"; }, 1600); };
+    try { navigator.clipboard.writeText(b.getAttribute("data-copy")).then(done, done); } catch (err) { done(); }
+  });
+  /* contact links filled from FIRM details */
+  document.querySelectorAll("[data-firm-email]").forEach(function (a) { a.href = "mailto:" + FIRM.email; a.textContent = FIRM.email; });
+  document.querySelectorAll("[data-mail-subject]").forEach(function (a) { a.href = "mailto:" + FIRM.email + "?subject=" + encodeURIComponent(a.getAttribute("data-mail-subject")); });
+  document.querySelectorAll("[data-wa-text]").forEach(function (a) { a.href = "https://wa.me/" + FIRM.whatsapp + "?text=" + encodeURIComponent(a.getAttribute("data-wa-text")); a.target = "_blank"; a.rel = "noopener"; });
 
   /* ---------- Enquiry form → WhatsApp / email ---------- */
   var form = document.getElementById("enquiry");
@@ -190,4 +231,36 @@
   sp.addEventListener("animationend", function (e) { if (e.animationName === "splashOut") done(); });
   sp.addEventListener("click", done);
   setTimeout(done, 4000);
+})();
+
+/* resources: print / share one checklist */
+(function () {
+  document.addEventListener("click", function (e) {
+    var p = e.target.closest && e.target.closest("[data-print]");
+    if (p) {
+      var card = document.getElementById(p.getAttribute("data-print"));
+      document.body.classList.add("print-one"); card.classList.add("print-me");
+      window.print();
+      setTimeout(function () { document.body.classList.remove("print-one"); card.classList.remove("print-me"); }, 500);
+      return;
+    }
+    var w = e.target.closest && e.target.closest("[data-wa-share]");
+    if (w) {
+      var c = document.getElementById(w.getAttribute("data-wa-share"));
+      var lines = [c.querySelector("h3").textContent + " – documents checklist", ""];
+      c.querySelectorAll("li").forEach(function (li) { lines.push("• " + li.textContent); });
+      lines.push("", "Amritpreet & Associates, Chartered Accountants", "https://amritpreetandassociates.com/resources.html#" + c.id);
+      window.open("https://wa.me/?text=" + encodeURIComponent(lines.join("\n")), "_blank", "noopener");
+    }
+  });
+})();
+
+/* mobile action bar: Call · WhatsApp · Book */
+(function () {
+  var F = window.FIRM; if (!F) return;
+  var bar = document.createElement("nav");
+  bar.className = "m-bar"; bar.setAttribute("aria-label", "Quick contact");
+  var bk = (window.BOOKING && /^https:\/\//.test(window.BOOKING.url || "")) ? window.BOOKING.url : "contact.html#enquiry";
+  bar.innerHTML = '<a href="tel:' + F.tel1 + '">Call</a><a href="https://wa.me/' + F.whatsapp + '" target="_blank" rel="noopener">WhatsApp</a><a class="hl" href="' + bk + '" target="_blank" rel="noopener">Book</a>';
+  document.body.appendChild(bar);
 })();
