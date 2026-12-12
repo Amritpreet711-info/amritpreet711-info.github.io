@@ -18,6 +18,7 @@
     ["updates.html", "Updates"],
     ["guides.html", "Guides"],
     ["resources.html", "Resources"],
+    ["careers.html", "Careers"],
     ["contact.html", "Contact"]
   ];
   var here = location.pathname.split("/").pop() || "index.html";
@@ -69,7 +70,6 @@
           "<p class=\"faddr\"><b>Second Office</b><a href=\"https://maps.app.goo.gl/yPmrNe5ddGHJmnCw6\" target=\"_blank\" rel=\"noopener\">8687/2A, Street No. 19, Kot Mangal Singh,<br>Ludhiana, Punjab 141003</a></p></div>" +
           "<div><h4>Pages</h4><ul>" +
             TABS.map(function (t) { return '<li><a href="' + t[0] + '">' + t[1] + "</a></li>"; }).join("") +
-            '<li><a href="careers.html">Careers</a></li>' +
           "</ul></div>" +
           "<div><h4>Contact</h4><ul>" +
             '<li><a href="tel:' + FIRM.tel1 + '">' + FIRM.phone1 + "</a></li>" +
