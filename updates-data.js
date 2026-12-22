@@ -13,6 +13,26 @@
 */
 window.UPDATES = [
   {
+    date: "2026-12-14",
+    category: "Income Tax",
+    title: "New Forms 173C and 173D: annual reporting by foreign companies and specified data centres",
+    summary: "CBDT Notification No. 167/2026 [G.S.R. 1064(E)] dated 14 December 2026 notifies the Income-tax (Twelfth Amendment) Rules, 2026, inserting Rules 281C and 281D in the Income-tax Rules, 2026, with effect from 14 December 2026.",
+    points: [
+      "A foreign company claiming exemption under Schedule IV [Table: Sl. No. 13C] of the Income-tax Act, 2025 must furnish information in Form No. 173C for every tax year, on or before the due date under section 263(1)(c)",
+      "Form No. 173C is furnished electronically with a digital signature and verified by a Chartered Accountant or an authorised person of the foreign company",
+      "A specified data centre furnishes annual information in Form No. 173D"
+    ],
+    source: "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-12/Notification-no-167-2026.pdf"
+  },
+  {
+    date: "2026-12-09",
+    category: "Income Tax",
+    title: "Corrigendum to Form No. 180A",
+    summary: "CBDT Notification No. 166/2026 dated 9 December 2026 is a corrigendum to Notification No. 161/2026. It replaces Sl. No. 9 in Part B of Form No. 180A with \"Total interest paid/credited during the year in India\".",
+    points: [],
+    source: "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-12/Notification-no-166-2026.pdf"
+  },
+  {
     date: "2026-12-04",
     category: "Income Tax",
     title: "Rule 75 substituted: revised Form 41 and new Form 41A for treaty residence",
@@ -23,7 +43,7 @@ window.UPDATES = [
       "Investments made on or after 1 April 2017 and other income: revised Form 41 along with the tax residency certificate",
       "Further examination in Form 41 cases requires written reasons and approval of the Commissioner or Principal Commissioner"
     ],
-    source: "https://taxguru.in/income-tax/cbdt-notification-161-2026-strengthens-india-mauritius-dtaa-grandfathering-protection.html"
+    source: "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-12/Notification-no-161-2026.pdf"
   },
   {
     date: "2026-12-04",
@@ -35,7 +55,7 @@ window.UPDATES = [
       "Form 10F of the Income-tax Rules, 1962 applies in place of Form 41A",
       "The Assessing Officer must allow a reasonable period to furnish missing documents, subject to the time left for completing the assessment"
     ],
-    source: "https://taxguru.in/income-tax/cbdt-extends-dtaa-residence-verification-rules-ay-2026-27-earlier-years.html"
+    source: "https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-12/Notification-no-162-2026.pdf"
   },
   {
     date: "2026-11-26",
@@ -247,30 +267,5 @@ window.UPDATES = [
       "Realisation of export proceeds (Circular 263) and omission of Rule 96(10) (Circular 264)"
     ],
     source: "https://taxguru.in/goods-and-service-tax/council-circular-cbic-implemented-57th-gst-council-current-title.html"
-  },
-  {
-    date: "2026-10-24",
-    category: "Company Law",
-    title: "MCA extends time for FY 2025-26 annual filings without additional fees",
-    summary: "The Ministry of Corporate Affairs has extended the time for filing financial statements and annual returns for FY 2025-26 without payment of additional fees.",
-    points: [
-      "AOC-4, AOC-4 (CFS), AOC-4 (XBRL), AOC-4 NBFC (Ind AS) and AOC-4 CFS NBFC (Ind AS): by 31 December 2026",
-      "MGT-7 and MGT-7A: by 31 January 2027",
-      "The time for holding AGMs is not extended",
-      "Given effect by MCA General Circular No. 05/2026 dated 24 October 2026"
-    ],
-    source: "https://www.mca.gov.in/bin/dms/getdocument?mds=5vSiNq59rdjIZwZqMbEIgQ%253D%253D&type=open"
-  },
-  {
-    date: "2026-10-22",
-    category: "GST",
-    title: "CBIC: GST Council reforms to roll out in phases; draft return forms open for comments",
-    summary: "CBIC officials stated that reforms recommended by the 57th GST Council which do not need amendments to the law will start tentatively from 1 November 2026, in phases. No notification has been issued yet.",
-    points: [
-      "Automated refund sanctioning, where applicable, for future claims",
-      "Changes needing amendments (prosecution thresholds, ₹10,000 threshold for notices, e-way bill provisions) are targeted for 1 April 2027",
-      "Draft revised GSTR-1, GSTR-1A and IFF to be placed on myGov.in from 1 November 2026 for public comments until 30 November 2026; revised forms to apply from 1 April 2027"
-    ],
-    source: "https://kashmirobserver.net/2026/10/22/gst-reforms-to-roll-out-in-phases-from-nov-1-cbic/"
   }
 ];

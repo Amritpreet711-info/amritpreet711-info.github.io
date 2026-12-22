@@ -39,12 +39,12 @@ window.DEADLINES = {
     { month: 10, day: 24, label: "GSTR-3B (QRMP filers in Punjab, Jul–Sep quarter)" }
   ],
   special: [
-    { date: "2026-12-15", label: "Advance tax, 3rd instalment (75%), FY 2026-27" },
     { date: "2026-12-31", label: "Belated / revised ITR, AY 2026-27 (revised return without fee)" },
     { date: "2026-12-31", label: "AOC-4, FY 2025-26 (extended)" },
     { date: "2026-12-31", label: "CRA-4, FY 2025-26 (without additional fees)" },
     { date: "2026-12-31", label: "GSTR-9 / GSTR-9C, FY 2025-26" },
     { date: "2027-01-01", label: "E-invoicing mandatory for RCM self-invoices (RCMDOM / RCMIMP)" },
+    { date: "2027-01-01", label: "E-way bill numbers change to 14 digits" },
     { date: "2027-01-31", label: "MGT-7 / MGT-7A, FY 2025-26 (extended)" }
   ]
 };
