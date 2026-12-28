@@ -13,6 +13,19 @@
 */
 window.UPDATES = [
   {
+    date: "2026-12-17",
+    category: "Income Tax",
+    title: "CBDT authorises sharing of PF exemption claim data with EPFO",
+    summary: "CBDT Order F. No. 225/114/2026/ITA-II dated 17 December 2026 under section 258(1) of the Income-tax Act, 2025 makes the Director General of Income-tax (Systems), Delhi the specified authority for furnishing information to the Employees' Provident Fund Organisation (EPFO).",
+    points: [
+      "Details of entities claiming exemption under section 10(25)(ii) of the Income-tax Act, 1961 in their returns for AY 2024-25 and AY 2025-26 will be shared",
+      "Information shared: name of the claimant, related PAN and associated address",
+      "Information goes to the Central Provident Fund Commissioner, EPFO, or an officer not below the rank of Regional PF Commissioner authorised in writing",
+      "Frequency, mode of transfer, confidentiality and weeding out of data are to be set out in an MoU between DGIT (Systems) and EPFO"
+    ],
+    source: "https://www.incometaxindia.gov.in/documents/d/guest/order-under-section-258-1-of-the-income-tax-act-2025-pdf"
+  },
+  {
     date: "2026-12-14",
     category: "Income Tax",
     title: "New Forms 173C and 173D: annual reporting by foreign companies and specified data centres",
@@ -253,19 +266,5 @@ window.UPDATES = [
       "Refunds of tax paid on goods exported with payment of tax are carved out of the minimum refund amount under section 54(14)"
     ],
     source: "https://taxguru.in/goods-and-service-tax/gst-amendments-effective-1-november-2026-discounts-credit-notes-refunds.html"
-  },
-  {
-    date: "2026-10-26",
-    category: "GST",
-    title: "CBIC issues eight circulars following the 57th GST Council meeting",
-    summary: "CBIC has issued Circular Nos. 257/03/2026-GST to 264/10/2026-GST dated 26 October 2026, giving clarifications and guidelines on a range of procedural issues.",
-    points: [
-      "Registration: documents, officer queries and processing timelines (Circular 257)",
-      "Show cause notices, adjudication and first appeals (Circular 258), and computation of pre-deposit for appeals (Circular 259)",
-      "Input Service Distributor (Circular 260) and the section 17(4) option for banks and NBFCs (Circular 261)",
-      "ITC on demo vehicles is available to dealers under the dealer-agency model (Circular 262)",
-      "Realisation of export proceeds (Circular 263) and omission of Rule 96(10) (Circular 264)"
-    ],
-    source: "https://taxguru.in/goods-and-service-tax/council-circular-cbic-implemented-57th-gst-council-current-title.html"
   }
 ];
